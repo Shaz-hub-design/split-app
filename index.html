@@ -1,0 +1,317 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0D0D0F;
+  --surface:#141416;
+  --surface2:#1C1C20;
+  --surface3:#242428;
+  --border:#2A2A30;
+  --border2:#353540;
+  --accent:#C8FF00;
+  --accent2:#A8D900;
+  --accent-dim:#1A2200;
+  --text:#F0F0F2;
+  --text2:#9090A0;
+  --text3:#505060;
+  --green:#00E07A;
+  --green-dim:#002818;
+  --red:#FF4A6B;
+  --white:#FFFFFF;
+}
+body{font-family:'DM Sans',sans-serif;background:transparent;color:var(--text);}
+
+.wrap{
+  background:var(--bg);
+  border-radius:32px;
+  border:1px solid var(--border);
+  width:340px;
+  margin:1rem auto 2rem;
+  overflow:hidden;
+  padding-bottom:28px;
+}
+
+.top-bar{
+  padding:20px 20px 0;
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:24px;
+}
+.app-title{
+  font-family:'Syne',sans-serif;
+  font-size:22px;font-weight:800;
+  color:var(--text);letter-spacing:-0.5px;
+}
+.app-title span{color:var(--accent);}
+.badge{
+  background:var(--accent-dim);border:1px solid var(--accent);
+  color:var(--accent);font-size:11px;font-weight:500;
+  padding:4px 10px;border-radius:20px;font-family:'DM Sans',sans-serif;
+  letter-spacing:0.2px;
+}
+
+.bill-display{
+  margin:0 16px 20px;
+  background:var(--surface2);
+  border-radius:20px;
+  border:1px solid var(--border);
+  padding:20px;
+  position:relative;
+  overflow:hidden;
+}
+.bill-display::before{
+  content:'';
+  position:absolute;top:-30px;right:-30px;
+  width:100px;height:100px;
+  background:var(--accent-dim);
+  border-radius:50%;
+}
+.bill-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;font-weight:500;margin-bottom:8px;}
+.bill-input-row{display:flex;align-items:baseline;gap:6px;}
+.bill-curr{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--text2);}
+.bill-input{
+  background:transparent;border:none;outline:none;
+  font-family:'Syne',sans-serif;font-size:36px;font-weight:800;
+  color:var(--text);width:100%;
+  caret-color:var(--accent);
+  letter-spacing:-1px;
+}
+.bill-input::placeholder{color:var(--surface3);}
+.bill-underline{height:1px;background:var(--border2);margin-top:8px;position:relative;}
+.bill-underline::after{
+  content:'';position:absolute;bottom:0;left:0;
+  height:2px;background:var(--accent);width:0%;
+  transition:width 0.3s ease;border-radius:1px;
+}
+.bill-underline.active::after{width:100%;}
+
+.section-label{
+  font-size:11px;color:var(--text3);
+  text-transform:uppercase;letter-spacing:1px;font-weight:500;
+  padding:0 20px;margin-bottom:10px;
+}
+
+.tip-row{padding:0 16px;margin-bottom:20px;}
+.tip-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}
+.tip-btn{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:12px;padding:10px 4px;
+  font-family:'Syne',sans-serif;font-size:13px;font-weight:700;
+  color:var(--text2);cursor:pointer;
+  transition:all 0.18s ease;text-align:center;
+}
+.tip-btn:hover{border-color:var(--border2);color:var(--text);}
+.tip-btn.on{
+  background:var(--accent-dim);border-color:var(--accent);
+  color:var(--accent);
+}
+
+.people-row{
+  padding:0 16px;margin-bottom:20px;
+}
+.people-card{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:16px;padding:14px 16px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.people-left{display:flex;flex-direction:column;gap:2px;}
+.people-title{font-size:14px;color:var(--text);font-weight:500;}
+.people-sub{font-size:12px;color:var(--text3);}
+.stepper{display:flex;align-items:center;gap:12px;}
+.step-btn{
+  width:34px;height:34px;border-radius:10px;
+  background:var(--surface3);border:1px solid var(--border2);
+  color:var(--text);font-size:20px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'DM Sans',sans-serif;
+  transition:all 0.15s;line-height:1;
+  font-weight:300;
+}
+.step-btn:hover{background:var(--border2);border-color:var(--border2);}
+.step-btn:active{transform:scale(0.92);}
+.step-val{
+  font-family:'Syne',sans-serif;font-size:22px;font-weight:800;
+  color:var(--accent);min-width:28px;text-align:center;
+}
+
+.split-btn{
+  margin:0 16px 20px;width:calc(100% - 32px);
+  background:var(--accent);border:none;border-radius:16px;
+  color:#0D0D0F;font-family:'Syne',sans-serif;
+  font-size:16px;font-weight:800;letter-spacing:-0.2px;
+  padding:17px;cursor:pointer;
+  transition:all 0.2s ease;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.split-btn:hover{background:var(--accent2);}
+.split-btn:active{transform:scale(0.97);}
+.split-btn i{font-size:18px;}
+
+.result-area{padding:0 16px;}
+.divider{height:1px;background:var(--border);margin:0 16px 20px;}
+
+.total-summary{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:16px;padding:14px 16px;margin-bottom:12px;
+}
+.summary-line{display:flex;justify-content:space-between;align-items:center;padding:4px 0;}
+.summary-line span:first-child{font-size:13px;color:var(--text2);}
+.summary-line span:last-child{font-size:13px;color:var(--text);font-weight:500;}
+.summary-line.grand{border-top:1px solid var(--border2);margin-top:6px;padding-top:10px;}
+.summary-line.grand span:first-child{font-size:14px;color:var(--text);font-weight:500;}
+.summary-line.grand span:last-child{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--accent);}
+
+.persons-grid{display:flex;flex-direction:column;gap:8px;}
+.person-card{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:14px;padding:14px 16px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:border-color 0.2s;
+}
+.person-card:hover{border-color:var(--border2);}
+.person-left{display:flex;align-items:center;gap:12px;}
+.avatar-num{
+  width:36px;height:36px;border-radius:10px;
+  background:var(--accent-dim);border:1px solid var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--accent);
+}
+.person-tag{font-size:13px;color:var(--text2);}
+.person-amount{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--text);letter-spacing:-0.3px;}
+.per-label{font-size:10px;color:var(--text3);text-align:right;margin-top:1px;}
+
+.error-msg{
+  text-align:center;padding:12px;
+  font-size:13px;color:var(--red);
+  background:#1A0009;border-radius:12px;border:1px solid #3A0015;
+}
+
+.anim-in{animation:fadeUp 0.3s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+</style>
+
+<h2 class="sr-only">SplitBill dark mode app — enter a bill amount in LKR, choose tip, set number of people, and see each person's share</h2>
+
+<div class="wrap">
+  <div class="top-bar">
+    <div class="app-title">split<span>.</span></div>
+    <div class="badge">LKR · Rs</div>
+  </div>
+
+  <div class="bill-display">
+    <div class="bill-label">Total bill amount</div>
+    <div class="bill-input-row">
+      <span class="bill-curr">Rs</span>
+      <input class="bill-input" type="number" id="bill" placeholder="0" min="0" step="1" aria-label="Bill amount in LKR" />
+    </div>
+    <div class="bill-underline" id="underline"></div>
+  </div>
+
+  <div class="section-label">Tip</div>
+  <div class="tip-row">
+    <div class="tip-grid" id="tipGrid">
+      <button class="tip-btn" data-v="0">0%</button>
+      <button class="tip-btn on" data-v="10">10%</button>
+      <button class="tip-btn" data-v="15">15%</button>
+      <button class="tip-btn" data-v="20">20%</button>
+    </div>
+  </div>
+
+  <div class="section-label">People</div>
+  <div class="people-row">
+    <div class="people-card">
+      <div class="people-left">
+        <div class="people-title" id="countLabel">2 people</div>
+        <div class="people-sub">splitting the bill</div>
+      </div>
+      <div class="stepper">
+        <button class="step-btn" id="dec" aria-label="Decrease">−</button>
+        <span class="step-val" id="countVal">2</span>
+        <button class="step-btn" id="inc" aria-label="Increase">+</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="split-btn" id="splitBtn">
+    <i class="ti ti-calculator" aria-hidden="true"></i>
+    Calculate split
+  </button>
+
+  <div id="output"></div>
+</div>
+
+<script>
+let tip=10, count=2;
+
+const billEl=document.getElementById('bill');
+const underline=document.getElementById('underline');
+const countVal=document.getElementById('countVal');
+const countLabel=document.getElementById('countLabel');
+const output=document.getElementById('output');
+
+billEl.addEventListener('focus',()=>underline.classList.add('active'));
+billEl.addEventListener('blur',()=>underline.classList.remove('active'));
+
+document.getElementById('tipGrid').querySelectorAll('.tip-btn').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('.tip-btn').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    tip=parseInt(b.dataset.v);
+  };
+});
+
+document.getElementById('dec').onclick=()=>{
+  if(count>2)count--;
+  update();
+};
+document.getElementById('inc').onclick=()=>{
+  if(count<10)count++;
+  update();
+};
+
+function update(){
+  countVal.textContent=count;
+  countLabel.textContent=count+' '+(count===1?'person':'people');
+}
+
+function fmt(n){
+  return 'Rs '+Math.round(n).toLocaleString('en-LK');
+}
+
+document.getElementById('splitBtn').onclick=()=>{
+  const raw=parseFloat(billEl.value);
+  if(!raw||raw<=0){
+    output.innerHTML='<div class="error-msg">Enter a valid bill amount first.</div>';
+    return;
+  }
+  const tipAmt=raw*(tip/100);
+  const total=raw+tipAmt;
+  const per=total/count;
+
+  let cards='';
+  for(let i=0;i<count;i++){
+    cards+=`<div class="person-card anim-in" style="animation-delay:${i*0.05}s">
+      <div class="person-left">
+        <div class="avatar-num">${i+1}</div>
+        <span class="person-tag">Person ${i+1}</span>
+      </div>
+      <div>
+        <div class="person-amount">${fmt(per)}</div>
+        <div class="per-label">per person</div>
+      </div>
+    </div>`;
+  }
+
+  output.innerHTML=`
+    <div class="divider"></div>
+    <div class="result-area">
+      <div class="total-summary anim-in">
+        <div class="summary-line"><span>Subtotal</span><span>${fmt(raw)}</span></div>
+        ${tip>0?`<div class="summary-line"><span>Tip (${tip}%)</span><span>${fmt(tipAmt)}</span></div>`:''}
+        <div class="summary-line grand"><span>Total</span><span>${fmt(total)}</span></div>
+      </div>
+      <div class="persons-grid">${cards}</div>
+    </div>
+  `;
+};
+</script>
